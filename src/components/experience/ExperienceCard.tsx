@@ -17,50 +17,54 @@ export default function ExperienceCard({
   experience,
   translations,
 }: ExperienceCardProps) {
-  const technologiesString = experience.technologies.join(" - ");
-
   return (
-    <div
-      className={`
-        bg-gradient-to-br from-gray-800 to-gray-950
-        hover:from-gray-700 hover:to-gray-900
-        p-4 sm:p-5 md:p-6 rounded-lg w-full max-w-3xl 
-         hover:border-indigo-500
-        shadow-xl hover:shadow-2xl
-        transition-all duration-500 ease-out
-        hover:scale-105
-      `}
-      style={{
-        boxShadow:
-          "0 10px 30px rgba(0, 0, 0, 0.3), 0 0 20px rgba(99, 102, 241, 0.1)",
-      }}
-    >
-      {/* Titre: Company - Role */}
-      <h1 className="text-lg sm:text-xl font-semibold text-white mb-2 sm:mb-3 bg-gradient-to-r from-white to-gray-300 bg-clip-text text-transparent">
-        {translations.company} - {translations.position}
-      </h1>
-
-      {/* Location et période */}
-      <p className="text-base sm:text-lg font-semibold bg-gradient-to-r from-indigo-400 to-purple-400 bg-clip-text text-transparent mb-2 sm:mb-3">
-        {experience.location} | {translations.period}
+    <article className="w-full text-left bg-[#121212] border border-white/10 p-5 md:p-6 transition-colors hover:border-[#a855f7]">
+      <p className="font-mono text-xs uppercase tracking-widest mb-4">
+        <span className="text-[#a855f7]">{translations.period}</span>
+        {experience.location ? (
+          <>
+            <span className="text-gray-500"> · </span>
+            <span className="text-gray-500">{experience.location}</span>
+          </>
+        ) : null}
       </p>
 
-      {/* Technologies utilisées */}
-      <p className="text-gray-300 text-sm sm:text-base mb-2 sm:mb-3">
-        <span className="font-medium text-indigo-300">
-          {translations.technologiesLabel}
-        </span>{" "}
-        <span className="block sm:inline mt-1 sm:mt-0">{technologiesString}</span>
-      </p>
+      <h2 className="text-xl mb-4">
+        <span className="font-bold text-white">{translations.company}</span>
+        <span className="hidden md:inline text-gray-300 font-normal">
+          {" "}
+          — {translations.position}
+        </span>
+        <span className="block md:hidden text-gray-300 font-normal mt-1">
+          {translations.position}
+        </span>
+      </h2>
 
-      {/* Description - Liste à puces */}
-      <ul className="text-gray-300 text-sm sm:text-base leading-relaxed list-disc list-inside space-y-1 sm:space-y-2">
+      <ul className="list-none space-y-2 mb-6">
         {translations.description.map((task, index) => (
-          <li key={index} className="pl-2">
+          <li key={index} className="text-gray-300 leading-relaxed">
+            <span className="text-[#a855f7] font-mono" aria-hidden="true">
+              {"> "}
+            </span>
             {task}
           </li>
         ))}
       </ul>
-    </div>
+
+      <div>
+        <p className="font-mono uppercase tracking-widest text-xs text-gray-500 mb-2">
+          {translations.technologiesLabel}
+        </p>
+        <ul className="flex flex-wrap gap-2 list-none p-0 m-0">
+          {experience.technologies.map((tech) => (
+            <li key={tech}>
+              <span className="font-mono text-xs border border-white/10 px-2 py-1 text-gray-400 inline-block">
+                {tech}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </article>
   );
 }

@@ -7,6 +7,7 @@ export const experiences: Experience[] = [
     technologies: [
       'Go (chi)',
       'PostgreSQL',
+      'DBeaver',
       'Next.js',
       'React',
       'TanStack Query',
