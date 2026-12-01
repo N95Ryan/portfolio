@@ -59,12 +59,6 @@ body {
   background: #666;
 }
 
-/* Couleur de carte pour titre et tags (pas le CTA, qui a sa propre couleur) */
-.project-card-content .project-card-title,
-.project-card-content .project-card-text {
-  color: inherit;
-}
-
 .blog-prose pre {
   border: 1px solid rgb(49 46 129 / 0.6);
   border-radius: 0.5rem;

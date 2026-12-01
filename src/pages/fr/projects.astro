@@ -12,22 +12,33 @@ const t = useTranslations(lang);
 
 <MainLayout title={title}>
   <BackgroundAnimation />
-  <div class="flex flex-col min-h-screen py-16 px-4">
-    <div id="projects">
-      <h3 class="text-5xl font-semibold text-indigo-500 text-center">
-        {t("projects.title")}
-      </h3>
-      <hr class="my-8 border-t border-indigo-700 w-1/2 mx-auto" />
-    </div>
-    <div
-      class="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 max-w-7xl mx-auto px-4"
+  <div
+    class="container mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24 flex flex-col gap-12 md:gap-16"
+  >
+    <header
+      id="projects"
+      class="flex flex-col max-md:items-center max-md:text-center md:items-start md:text-left"
     >
+      <p
+        class="font-mono uppercase tracking-widest text-xs text-[#a855f7] mb-4 max-md:text-center md:text-left"
+      >
+        05 / {t("nav.projects")}
+      </p>
+      <h1
+        class="text-4xl md:text-6xl lg:text-7xl font-extrabold text-white max-md:text-center md:text-left"
+      >
+        {t("projects.title")}
+      </h1>
+    </header>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
       {
-        projects.map((project) => (
+        projects.map((project, i) => (
           <ProjectCard
             projectId={project.id}
             lang={lang}
             buttonLabel={t("projects.button_label")}
+            index={i + 1}
           />
         ))
       }
