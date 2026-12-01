@@ -6,10 +6,12 @@ export const projects: Project[] = [
     id: '5',
     name: { en: 'Orbit', fr: 'Orbit' },
     description: {
-      en: 'My daily tech briefing, delivered as an iOS widget. Every morning, a scheduled Claude task scans the news for the technologies I use, writes a ~10-minute briefing and commits it to the repo. No server, no database, no hosting bill.',
-      fr: 'Ma veille tech quotidienne, livrée sous forme de widget iOS. Chaque matin, une tâche Claude planifiée scanne l\'actualité des technos que j\'utilise, rédige un briefing d\'environ 10 minutes et le commit dans le repo. Pas de serveur, pas de base de données, pas de facture d\'hébergement.',
+      en: 'My daily tech briefing, delivered as an iOS widget. Every morning, a Claude task scans the news for the tech I use and writes a 10-minute briefing. No server, no database, no hosting bill.',
+      fr: 'Ma veille tech quotidienne, livrée en widget iOS. Chaque matin, une tâche Claude scanne l\'actu des technos que j\'utilise et rédige un briefing de 10 minutes. Pas de serveur, pas de base de données, pas de facture d\'hébergement.',
     },
     technologies: ['Claude', 'Scriptable', 'JSON Schema', 'GitHub'],
+    image: '/images/projects/Orbit.jpg',
+    imageBgColor: '#1c1c1c',
     link: 'https://github.com/N95Ryan/orbit',
   },
 
@@ -20,8 +22,8 @@ export const projects: Project[] = [
       fr: 'Nimbus',
     },
     description: {
-      en: 'My personal cloud and homelab, running on a UGREEN NAS. RAID 5 storage for my photos and files, private remote access through Tailscale, and Docker to self-host my side-project backends.',
-      fr: 'Mon cloud et homelab personnel, sur un NAS UGREEN. Stockage RAID 5 pour mes photos et fichiers, accès à distance privé via Tailscale, et Docker pour auto-héberger les backends de mes side projects.',
+      en: 'My personal cloud, running on a UGREEN NAS in RAID 5. My photos and files stay on hardware I own, with private remote access through Tailscale and Docker to self-host my apps.',
+      fr: 'Mon cloud perso, sur un NAS UGREEN en RAID 5. Mes photos et mes fichiers restent sur du hardware qui m\'appartient, avec un accès à distance privé via Tailscale et Docker pour self-host mes apps.',
     },
     technologies: ['Docker', 'Tailscale', 'RAID 5', 'Btrfs'],
     image: '/images/projects/Nimbus.jpg',
@@ -36,8 +38,8 @@ export const projects: Project[] = [
       fr: 'Flip',
     },
     description: {
-      en: 'Judo pocket companion. Free technique library, premium training journal behind a Stripe paywall. Built end-to-end, from the Go API to the App Store.',
-      fr: 'Application compagnon pour judokas. Bibliothèque de techniques gratuite, journal d\'entraînement premium derrière un paywall Stripe. Construit de bout en bout, de l\'API Go à l\'App Store.',
+      en: 'A pocket companion for judokas. Free technique library, premium training journal behind a Stripe paywall. App Store release in progress.',
+      fr: 'Un compagnon de poche pour judokas. Bibliothèque de techniques gratuite, journal d\'entraînement premium derrière un paywall Stripe. Sortie sur l\'App Store en cours.',
     },
     technologies: [
       'Go (chi)',
@@ -78,7 +80,7 @@ export const projects: Project[] = [
       'GitHub Actions',
     ],
     image: '/images/projects/Leaf.jpg',
-    imageBgColor: '#26292C',
+    imageBgColor: '#28292d',
     link: 'https://github.com/N95Ryan/leaf',
   },
 
@@ -89,8 +91,8 @@ export const projects: Project[] = [
       fr: 'The 8bits Hangman',
     },
     description: {
-      en: 'A retro hangman game with a proper frontend/backend split. Old school vibe, clean architecture.',
-      fr: 'Un jeu de pendu rétro avec une séparation propre frontend/backend. Ambiance old school, architecture propre.',
+      en: 'A retro-themed hangman game. Old school vibe.',
+      fr: 'Un jeu de pendu sur le thème rétro. Ambiance old school.',
     },
     technologies: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'Go (Gin)'],
     image: '/images/projects/The-8bits-hangman.jpg',

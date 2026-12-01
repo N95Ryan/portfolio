@@ -51,7 +51,7 @@ export const translations = {
     'about.whereHeading.line':
       '📚 Beyond full-stack → cloud, CI/CD, hardware, system design',
     'about.whereHeading.paragraph1':
-      "Go remains my specialty, but I no longer want to stop at the application. I want to understand everything that makes it run: the infrastructure, the deployment pipelines, the hardware and the architecture that holds it all together. Same goes for languages: Rust, Gleam and Roc are on my radar.",
+      "Full-stack remains my specialty, but I no longer want to stop at the applicative. I want to understand everything that makes it run: the infrastructure, the deployment pipelines, the hardware and the architecture that holds it all together. Same goes for languages: Rust, Gleam and Roc are on my radar.",
     'about.whereHeading.paragraph2':
       "That's why I'm building my own homelab: self-hosting my apps and turning it into a personal cloud. It's my playground for cloud, CI/CD, hardware and system design, from the machine to production.",
     'hero.tagline.needs': 'Needs',
@@ -120,7 +120,7 @@ export const translations = {
     'experience.list.midbec-2026.position': 'Software Engineer',
     'experience.list.midbec-2026.period': 'Mar. 2026 - Present',
     'experience.list.midbec-2026.description': [
-      'Sole Software Engineer owning the first major overhaul in 10 years of a legacy PHP 5.6 e-commerce platform (9M+ requests/month), migrating it to Go and Next.js from audit (15+ critical risks identified) and architecture to implementation. Strangler fig approach: domain by domain, no big-bang rewrite.',
+      'Sole Software Engineer owning the first major overhaul in 10 years of a legacy PHP 5.6 e-commerce platform, migrating it to Go and Next.js from audit (15+ critical risks identified) and architecture to implementation. Strangler fig approach: domain by domain, no big-bang rewrite.',
       'Built the ERP-backed checkout and customer-specific B2B pricing: server-side order creation, province-aware taxes (GST/QST/HST), carrier selection and ERP-confirmed totals. Designed to fail closed (no invented amounts, order blocked on calculation errors) and covered by 70+ automated tests.',
       'Reverse-engineered third-party systems (ERP, parts lookup, PIM) through network inspection and API probing, validating each contract before migrating.',
       'Results: raised desktop Lighthouse Performance from 55 to 95 (lab) by migrating 100+ SCSS files to Tailwind v4 with no visual regressions, and cut parts-lookup API latency from 820ms to 6ms on cached calls with token caching in a native Go proxy.',
@@ -207,7 +207,7 @@ export const translations = {
     'about.whereHeading.line':
       "📚 Au-delà du full-stack → cloud, CI/CD, hardware, system design",
     'about.whereHeading.paragraph1':
-      "Go reste ma spécialité, mais je ne veux plus m'arrêter à l'application. Je veux comprendre tout ce qui la fait tourner : l'infrastructure, les pipelines de déploiement, le matériel et l'architecture qui tient l'ensemble. Même chose côté langages : Rust, Gleam et Roc sont dans mon viseur.",
+      "Le full-stack reste ma spécialité, mais je ne veux pas me limiter à l'applicatif. Je veux comprendre tout ce qui fait tourner le projet : l'infra, les pipelines de déploiement, le hardware et l'architecture qui tient l'ensemble. Même chose côté langages : Rust, Gleam et Roc sont dans mon viseur.",
     'about.whereHeading.paragraph2':
       "C'est pour ça que je monte mon propre homelab : self-host mes apps et en faire un cloud perso. C'est mon terrain de jeu pour le cloud, la CI/CD, le hardware et le system design, de la machine à la production.",
     'hero.tagline.needs': 'Besoins',
@@ -276,7 +276,7 @@ export const translations = {
     'experience.list.midbec-2026.position': 'Ingénieur logiciel',
     'experience.list.midbec-2026.period': 'mars 2026 - Présent',
     'experience.list.midbec-2026.description': [
-      'Seul ingénieur logiciel, j\'ai pris en charge la première refonte majeure en 10 ans d\'une plateforme e-commerce legacy PHP 5.6 (9M+ requêtes/mois), en la migrant vers Go et Next.js, de l\'audit (15+ risques critiques identifiés) à l\'architecture jusqu\'à l\'implémentation. Approche strangler fig : domaine par domaine, sans réécriture big-bang.',
+      'Seul ingénieur logiciel, j\'ai pris en charge la première refonte majeure en 10 ans d\'une plateforme e-commerce legacy PHP 5.6, en la migrant vers Go et Next.js, de l\'audit (15+ risques critiques identifiés) à l\'architecture jusqu\'à l\'implémentation. Approche strangler fig : domaine par domaine, sans réécriture big-bang.',
       'J\'ai conçu et développé le checkout connecté à l\'ERP et la tarification B2B spécifique à chaque client : création de commande côté serveur, taxes selon la province (GST/QST/HST), sélection du transporteur et totaux confirmés par l\'ERP. Conçu pour échouer en mode fermé (aucun montant inventé, commande bloquée en cas d\'erreur de calcul) et couvert par plus de 70 tests automatisés.',
       'J\'ai reverse-engineeré des systèmes tiers (ERP, recherche de pièces, PIM) par inspection réseau et tests d\'API, en validant chaque contrat avant migration.',
       'Résultats : passage du score Lighthouse Performance desktop de 55 à 95 (lab) en migrant plus de 100 fichiers SCSS vers Tailwind v4 sans régression visuelle, et réduction de la latence de l\'API de recherche de pièces de 820ms à 6ms sur les appels en cache grâce au cache de tokens dans un proxy Go natif.',
