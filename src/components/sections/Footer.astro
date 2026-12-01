@@ -1,34 +1,50 @@
 ---
-import FooterSocialLinks from "./FooterSocialLinks.tsx";
-
 const currentYear = new Date().getFullYear();
+
+const socialLinks = [
+  {
+    href: "https://github.com/N95Ryan",
+    label: "GitHub",
+    text: "GITHUB ↗",
+  },
+  {
+    href: "https://www.linkedin.com/in/ryan-pina-silasse/",
+    label: "LinkedIn",
+    text: "LINKEDIN ↗",
+  },
+  {
+    href: "https://x.com/BigNayru",
+    label: "X (Twitter)",
+    text: "X ↗",
+  },
+] as const;
 ---
 
-<footer
-  class="w-full bg-[#070707] text-white overflow-hidden border-t border-gray-800"
->
-  <div class="max-w-7xl mx-auto px-4 py-4 md:py-12">
-    <!-- Social Links Section -->
+<footer class="w-full bg-[#121212] text-white border-t border-white/10">
+  <div
+    class="container mx-auto px-4 sm:px-6 lg:px-8 py-6 md:py-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between"
+  >
+    <p class="font-mono text-xs uppercase tracking-widest text-gray-500">
+      © {currentYear} Ryan PINA-SILASSE
+    </p>
 
-    <FooterSocialLinks client:load />
-  </div>
-
-  <!-- Copyright Section -->
-  <div class="text-center border-t border-gray-800 pt-6 mb-6">
-    <div class="text-sm font-extralight text-gray-400">
-      <p class="mb-2">
-        ©{currentYear} Copyright :{" "}
-        <a
-          href="https://www.ryan-pina.dev/"
-          rel="noopener noreferrer"
-          class="hover:text-purple-400 transition-colors duration-300 text-white"
-        >
-          Ryan PINA-SILASSE
-        </a>
-      </p>
-      <!-- <p class="text-xs text-gray-500">
-        Built with Astro, Tailwind CSS & TypeScript
-      </p> -->
-    </div>
+    <nav
+      class="flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-xs uppercase tracking-widest"
+      aria-label="Social links"
+    >
+      {
+        socialLinks.map((item) => (
+          <a
+            href={item.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={item.label}
+            class="text-gray-400 hover:text-[#a855f7] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a855f7]"
+          >
+            {item.text}
+          </a>
+        ))
+      }
+    </nav>
   </div>
 </footer>

@@ -20,36 +20,25 @@ function languageHref(locale: string): string {
 }
 ---
 
-<div class="relative group">
-  <button
-    class="flex items-center space-x-2 px-3 py-2 rounded-lg bg-gray-800 hover:bg-gray-700 text-white transition-colors"
-    aria-label="Change language"
-  >
-    <span class="text-sm font-medium uppercase">{lang}</span>
-    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-      <path
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        stroke-width="2"
-        d="M19 9l-7 7-7-7"></path>
-    </svg>
-  </button>
-
-  <div
-    class="absolute right-0 mt-2 w-32 bg-gray-800 rounded-lg shadow-lg border border-gray-700 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200"
-  >
-    {
-      Object.entries(languages).map(([code, name]) => (
-        <a
-          href={languageHref(code)}
-          class:list={[
-            "block px-4 py-2 text-sm text-gray-200 hover:bg-gray-700 transition-colors first:rounded-t-lg last:rounded-b-lg",
-            { "bg-indigo-700 text-white font-medium": lang === code },
-          ]}
-        >
-          {name}
-        </a>
-      ))
-    }
-  </div>
-</div>
+<nav
+  class="flex items-center gap-3 font-mono text-sm uppercase tracking-widest"
+  aria-label="Change language"
+>
+  {
+    Object.entries(languages).map(([code, name]) => (
+      <a
+        href={languageHref(code)}
+        class:list={[
+          "transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a855f7]",
+          lang === code
+            ? "text-white underline decoration-[#a855f7] decoration-2 underline-offset-4"
+            : "text-gray-500 hover:text-white no-underline",
+        ]}
+        aria-current={lang === code ? "true" : undefined}
+        title={name}
+      >
+        {code}
+      </a>
+    ))
+  }
+</nav>

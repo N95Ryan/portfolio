@@ -2,41 +2,29 @@
 import { getLangFromUrl, useTranslations } from "@i18n/utils";
 
 type TerminalMetricLine = {
-  kind: "metric";
   label: string;
   from: string;
   to: string;
   comment: string;
 };
 
-type TerminalPlainLine = {
-  kind: "plain";
-  text: string;
-};
-
-type TerminalLine = TerminalPlainLine | TerminalMetricLine;
-
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 
-const terminalLines: TerminalLine[] = [
-  { kind: "plain", text: "establishing connection..." },
+const terminalLines: TerminalMetricLine[] = [
   {
-    kind: "metric",
     label: "api_latency_cached:",
     from: "820ms",
     to: "6ms",
     comment: "midbec",
   },
   {
-    kind: "metric",
     label: "lighthouse_desktop:",
     from: "55",
     to: "95",
     comment: "midbec",
   },
   {
-    kind: "metric",
     label: "js_bundle:",
     from: "600KB",
     to: "40KB",
@@ -45,34 +33,30 @@ const terminalLines: TerminalLine[] = [
 ];
 ---
 
-<div class="w-full max-w-md mt-6">
+<div class="w-full md:max-w-md mt-6">
   <div>
-    <p class="text-center text-xs uppercase tracking-wider text-gray-500 mb-2">
+    <p
+      class="text-left max-md:text-center font-mono uppercase tracking-widest text-xs text-gray-500 mb-2"
+    >
       {t("hero.terminal.label")}
     </p>
 
     <div
-      class="hero-terminal w-full px-4 py-3 bg-gray-900/80 border border-white/10 rounded-lg font-mono text-xs sm:text-sm text-left"
+      class="hero-terminal w-full px-4 py-3 bg-black/30 border border-white/10 font-mono text-xs sm:text-sm text-left"
       aria-label="Recent production metrics"
     >
       {
         terminalLines.map((line) => (
           <div class="hero-terminal-line text-gray-300 leading-relaxed">
-            {line.kind === "plain" ? (
-              line.text
-            ) : (
-              <>
-                <span class="text-gray-300">
-                  {line.label} {line.from}{" "}
-                </span>
-                <span class="text-cyan-400">→</span>
-                <span class="text-gray-300"> {line.to}</span>
-                <span class="text-gray-500 hidden sm:inline">
-                  {"   // "}
-                  {line.comment}
-                </span>
-              </>
-            )}
+            <span class="text-gray-300">
+              {line.label} {line.from}{" "}
+            </span>
+            <span class="text-[#a855f7]">→</span>
+            <span class="text-gray-300"> {line.to}</span>
+            <span class="text-gray-500 hidden sm:inline">
+              {"   // "}
+              @{line.comment}
+            </span>
           </div>
         ))
       }
@@ -80,7 +64,7 @@ const terminalLines: TerminalLine[] = [
   </div>
 
   <p
-    class="text-center text-xs text-gray-500 max-w-md mt-2 mx-auto leading-relaxed"
+    class="text-left max-md:text-center text-xs text-gray-500 max-w-md mt-2 leading-relaxed"
   >
     {t("hero.terminal.description")}
   </p>
@@ -96,6 +80,6 @@ const terminalLines: TerminalLine[] = [
     content: ">";
     position: absolute;
     left: 0;
-    color: rgb(34 211 238);
+    color: #a855f7;
   }
 </style>
