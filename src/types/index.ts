@@ -11,12 +11,9 @@ export interface Project {
     fr: string;
   };
   technologies: string[];
-  image: string;
-  bgcolor: string;
-  textColor: string;
+  image?: string;
+  imageBgColor?: string;
   link: string;
-  linkColor?: string;
-  linkTextColor?: string;
 }
 
 export interface Experience {

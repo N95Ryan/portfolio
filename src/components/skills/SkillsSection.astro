@@ -8,21 +8,27 @@ interface Props {
   skills: SkillItem[];
   category: string;
   lang: keyof typeof translations;
+  index: number;
 }
 
-const { skills, category, lang } = Astro.props;
+const { skills, category, lang, index } = Astro.props;
 const t = useTranslations(lang);
 
 const serializableSkills = skills.map((skill) => ({ key: skill.key }));
+const sectionNumber = String(index).padStart(2, "0");
 ---
 
-<div class="my-6">
-  <p class="text-white text-3xl text-center my-4">
-    {t(`skills.${category}` as any)}
-  </p>
-  <div
-    class="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 justify-items-center mx-8 lg:mx-[20rem] gap-6"
+<section class="border-t border-white/10 py-8 md:py-10">
+  <h2
+    class="font-mono uppercase tracking-widest text-xs text-gray-500 mb-6 max-md:text-center md:text-left"
   >
-    <SkillsList client:load skills={serializableSkills} lang={lang} />
+    <span class="text-[#a855f7]">{sectionNumber}</span><span>
+      {" — "}{t(`skills.${category}` as keyof (typeof translations)[typeof lang])}</span
+    >
+  </h2>
+  <div
+    class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 w-full"
+  >
+    <SkillsList skills={serializableSkills} lang={lang} />
   </div>
-</div>
+</section>

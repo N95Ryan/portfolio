@@ -9,10 +9,10 @@ interface Props {
 const { lang } = Astro.props;
 const t = useTranslations(lang);
 
+const sectionLabel = lang === "fr" ? "MÉTHODOLOGIE" : "METHODOLOGY";
+
 const cardClass =
-  "how-work-card w-full p-6 bg-gradient-to-br from-gray-800 to-gray-950 hover:from-gray-700 hover:to-gray-900 border border-white/10 rounded-lg shadow-xl hover:shadow-2xl transition-all duration-500 ease-out hover:scale-105 font-mono text-xs sm:text-sm text-left";
-const cardShadow =
-  "box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3), 0 0 20px rgba(99, 102, 241, 0.1);";
+  "how-work-card w-full p-6 bg-[#121212] border border-white/10 hover:border-[#a855f7] transition-colors duration-200 font-mono text-xs sm:text-sm text-left";
 
 const steps = [
   {
@@ -38,38 +38,56 @@ const steps = [
 ] as const;
 ---
 
-<div class="mt-12 w-full max-w-5xl mx-auto">
-  <h2 class="text-3xl sm:text-4xl font-bold text-white mb-8 text-center">
+<section class="w-full">
+  <p
+    class="font-mono uppercase tracking-widest text-xs text-gray-500 mb-2 max-md:text-center text-left"
+  >
+    {sectionLabel}
+  </p>
+  <h2
+    class="text-3xl sm:text-4xl font-bold text-white mb-8 max-md:text-center text-left"
+  >
     {t("about.howIWork.title")}
   </h2>
 
   <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
     {
-      steps.map(({ stepKey, principleKey, descriptionKey }) => (
-        <div class={cardClass} style={cardShadow}>
-          <h3 class="text-cyan-400 text-sm sm:text-base font-semibold mb-1">
-            {t(stepKey)}
-          </h3>
-          <p class="text-gray-500 mb-2">
-            {"// "}
-            {t(principleKey)}
-          </p>
-          <p class="how-work-card-line text-gray-300 leading-relaxed">
-            {t(descriptionKey)}
-          </p>
-        </div>
-      ))
+      steps.map(
+        (
+          { stepKey, principleKey, descriptionKey },
+          index,
+        ) => {
+          const stepNumber = String(index + 1).padStart(2, "0");
+          return (
+            <div class={cardClass}>
+              <h3 class="text-white text-sm sm:text-base font-semibold mb-1">
+                <span class="text-[#a855f7] font-mono">{stepNumber}</span>
+                {" "}
+                {t(stepKey)}
+              </h3>
+              <p class="text-gray-500 mb-2">
+                {"// "}
+                {t(principleKey)}
+              </p>
+              <p class="how-work-card-line text-gray-300 leading-relaxed">
+                {t(descriptionKey)}
+              </p>
+            </div>
+          );
+        },
+      )
     }
   </div>
 
   <div
-    class="how-work-card mt-4 sm:mt-6 w-full p-6 bg-gradient-to-br from-gray-800 to-gray-950 hover:from-gray-700 hover:to-gray-900 border border-white/10 rounded-lg shadow-xl hover:shadow-2xl transition-all duration-500 ease-out hover:scale-105 font-mono text-xs sm:text-sm text-center"
-    style={cardShadow}
+    class="how-work-card mt-4 sm:mt-6 w-full p-6 bg-[#121212] border border-white/10 hover:border-[#a855f7] transition-colors duration-200 font-mono text-xs sm:text-sm text-left"
   >
     <div
-      class="flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-3 text-gray-300 leading-relaxed"
+      class="flex flex-col sm:flex-row items-start justify-start gap-2 sm:gap-3 text-gray-300 leading-relaxed"
     >
-      <span class="inline-flex items-center gap-2 text-cyan-400 text-sm sm:text-base font-semibold">
+      <span
+        class="inline-flex items-center gap-2 text-[#a855f7] text-sm sm:text-base font-semibold shrink-0"
+      >
         <svg
           class="w-[1.125rem] h-[1.125rem] shrink-0"
           fill="none"
@@ -89,7 +107,7 @@ const steps = [
       <span class="text-gray-300">{t("about.howIWork.repeat.description")}</span>
     </div>
   </div>
-</div>
+</section>
 
 <style>
   .how-work-card-line {
@@ -101,6 +119,6 @@ const steps = [
     content: ">";
     position: absolute;
     left: 0;
-    color: rgb(34 211 238);
+    color: #a855f7;
   }
 </style>

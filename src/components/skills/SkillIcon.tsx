@@ -6,17 +6,18 @@ interface SkillIconProps {
   multicolor?: boolean;
 }
 
-const iconSizeClass = "h-24 w-24 shrink-0";
+const iconSizeClass = "h-8 w-8 shrink-0";
 
 export default function SkillIcon({ Icon, color, multicolor }: SkillIconProps) {
   if (multicolor) {
-    return <Icon className={iconSizeClass} />;
+    return <Icon className={iconSizeClass} aria-hidden="true" />;
   }
 
   return (
     <Icon
-      style={{ color, width: "6rem", height: "6rem" }}
+      style={{ color, width: "2rem", height: "2rem" }}
       className={iconSizeClass}
+      aria-hidden="true"
     />
   );
 }

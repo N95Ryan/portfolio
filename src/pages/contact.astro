@@ -12,21 +12,33 @@ const t = useTranslations(lang);
 
 <MainLayout title={title}>
   <BackgroundAnimation />
-  <div class="flex flex-col min-h-screen py-16 px-4">
-    <div id="contact" class="max-w-5xl mx-auto w-full">
-      <h3 class="text-5xl font-semibold text-indigo-500 text-center">
+  <div
+    class="container mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24 flex flex-col gap-12 md:gap-16"
+  >
+    <header
+      id="contact"
+      class="flex flex-col max-md:items-center max-md:text-center md:items-start md:text-left"
+    >
+      <p
+        class="font-mono uppercase tracking-widest text-xs text-[#a855f7] mb-4 max-md:text-center md:text-left"
+      >
+        07 / {t("nav.contact")}
+      </p>
+      <h1
+        class="text-4xl md:text-6xl lg:text-7xl font-extrabold text-white max-md:text-center md:text-left"
+      >
         {t("contact.title")}
-      </h3>
-      <hr class="my-8 border-t border-indigo-700 w-1/2 mx-auto" />
+      </h1>
+    </header>
 
-      <p class="text-center text-gray-300 text-lg mb-4">
-        {t("contact.subtitle")}
-      </p>
-      <p class="text-center text-gray-400 mb-12">
-        {t("contact.description")}
-      </p>
-
-      <div class="w-full mb-12">
+    <div
+      class="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12 items-start max-md:text-center md:text-left"
+    >
+      <div class="flex flex-col gap-4 md:col-span-1">
+        <p class="text-white text-xl font-semibold">{t("contact.subtitle")}</p>
+        <p class="text-gray-400 leading-relaxed">{t("contact.description")}</p>
+      </div>
+      <div class="w-full md:col-span-2">
         <ContactForm
           client:load
           lang={lang}

@@ -34,4 +34,9 @@ export default defineConfig({
       prefixDefaultLocale: false,
     },
   },
+  vite: {
+    optimizeDeps: {
+      include: ['astro > @astrojs/internal-helpers > picomatch'],
+    },
+  },
 });

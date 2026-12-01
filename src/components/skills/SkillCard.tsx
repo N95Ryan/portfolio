@@ -15,28 +15,9 @@ export default function SkillCard({
   multicolor,
 }: SkillCardProps) {
   return (
-    <div
-      className="
-        bg-gradient-to-br from-gray-800 to-gray-950
-        hover:from-gray-700 hover:to-gray-900
-        p-4 text-white rounded-xl 
-        flex flex-col items-center justify-center space-y-2 
-        w-full sm:w-64 h-48
-        shadow-xl hover:shadow-2xl
-        transition-all duration-500 ease-out
-        hover:scale-105
-      "
-      style={{
-        boxShadow:
-          "0 10px 30px rgba(0, 0, 0, 0.3), 0 0 20px rgba(99, 102, 241, 0.1)",
-      }}
-    >
-      <div className="text-white text-lg sm:text-xl md:text-2xl font-semibold bg-gradient-to-r from-white to-gray-300 bg-clip-text text-transparent">
-        {title}
-      </div>
-      <div className="text-white">
-        <SkillIcon Icon={Icon} color={color} multicolor={multicolor} />
-      </div>
+    <div className="flex w-full flex-row items-center gap-3 border border-white/10 bg-[#121212] p-4 transition-colors hover:border-[#a855f7]">
+      <SkillIcon Icon={Icon} color={color} multicolor={multicolor} />
+      <span className="text-left text-sm font-medium text-white">{title}</span>
     </div>
   );
 }
