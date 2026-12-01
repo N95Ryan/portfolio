@@ -19,6 +19,12 @@ interface ContactFormProps {
   };
 }
 
+const labelClassName =
+  "font-mono uppercase tracking-widest text-xs text-gray-500 mb-2";
+
+const fieldClassName =
+  "w-full p-3 bg-[#121212] text-white border border-white/10 focus:outline-none focus:border-[#a855f7] disabled:opacity-50";
+
 export default function ContactForm({
   lang,
   translations,
@@ -95,7 +101,7 @@ export default function ContactForm({
   };
 
   return (
-    <div className="w-full p-6 bg-gray-900 bg-opacity-50 rounded-lg shadow-lg">
+    <div className="w-full p-6 md:p-8 bg-[#121212] border border-white/10">
       <form onSubmit={handleSubmit} className="space-y-6">
         <div
           className="absolute left-[-9999px] h-0 w-0 overflow-hidden"
@@ -113,7 +119,7 @@ export default function ContactForm({
           />
         </div>
         <div className="flex flex-col">
-          <label htmlFor="name" className="text-lg font-medium text-white mb-2">
+          <label htmlFor="name" className={labelClassName}>
             {t.name}
           </label>
           <input
@@ -121,7 +127,7 @@ export default function ContactForm({
             type="text"
             value={name}
             onChange={(e) => setName(e.target.value)}
-            className="w-full p-3 bg-gray-800 text-white border border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            className={fieldClassName}
             required
             minLength={2}
             maxLength={FIELD_LIMITS.name}
@@ -129,10 +135,7 @@ export default function ContactForm({
           />
         </div>
         <div className="flex flex-col">
-          <label
-            htmlFor="email"
-            className="text-lg font-medium text-white mb-2"
-          >
+          <label htmlFor="email" className={labelClassName}>
             {t.email}
           </label>
           <input
@@ -140,17 +143,14 @@ export default function ContactForm({
             type="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="w-full p-3 bg-gray-800 text-white border border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            className={fieldClassName}
             required
             maxLength={FIELD_LIMITS.email}
             disabled={isSubmitting}
           />
         </div>
         <div className="flex flex-col">
-          <label
-            htmlFor="subject"
-            className="text-lg font-medium text-white mb-2"
-          >
+          <label htmlFor="subject" className={labelClassName}>
             {t.subject}
           </label>
           <input
@@ -158,7 +158,7 @@ export default function ContactForm({
             type="text"
             value={subject}
             onChange={(e) => setSubject(e.target.value)}
-            className="w-full p-3 bg-gray-800 text-white border border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            className={fieldClassName}
             required
             minLength={3}
             maxLength={FIELD_LIMITS.subject}
@@ -166,17 +166,14 @@ export default function ContactForm({
           />
         </div>
         <div className="flex flex-col">
-          <label
-            htmlFor="message"
-            className="text-lg font-medium text-white mb-2"
-          >
+          <label htmlFor="message" className={labelClassName}>
             {t.message}
           </label>
           <textarea
             id="message"
             value={message}
             onChange={(e) => setMessage(e.target.value)}
-            className="w-full p-3 bg-gray-800 text-white border border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            className={fieldClassName}
             rows={5}
             required
             minLength={10}
@@ -187,18 +184,23 @@ export default function ContactForm({
         <button
           type="submit"
           disabled={isSubmitting}
-          className="w-full py-3 bg-indigo-600 text-white font-semibold rounded-lg hover:bg-indigo-700 transition duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
+          className="w-full px-6 py-3 bg-[#a855f7] text-[#121212] font-mono uppercase tracking-widest text-sm hover:bg-[#c084fc] transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a855f7]"
         >
           {isSubmitting ? "..." : t.send}
         </button>
       </form>
       {response && (
-        <p className="mt-6 text-center text-green-400 font-medium">
+        <p
+          role="status"
+          className="mt-6 text-left font-mono text-sm text-green-400"
+        >
           {response}
         </p>
       )}
       {error && (
-        <p className="mt-6 text-center text-red-400 font-medium">{error}</p>
+        <p role="alert" className="mt-6 text-left font-mono text-sm text-red-400">
+          {error}
+        </p>
       )}
     </div>
   );
