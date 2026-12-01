@@ -24,7 +24,12 @@ import {
   SiAmazonwebservices,
   SiTerraform,
   SiRender,
+  SiResend,
+  SiTailscale,
+  SiGnubash,
+  SiDbeaver,
 } from "react-icons/si";
+import { LuBoxes } from "react-icons/lu";
 import type { SkillIconComponent } from "./icons/types";
 import PlaywrightIcon from "./icons/PlaywrightIcon";
 import GoChiIcon from "./icons/GoChiIcon";
@@ -54,6 +59,7 @@ const skillsMap: Record<string, SkillConfig> = {
   nextjs: { icon: SiNextdotjs, color: "#fff" },
   astro: { icon: SiAstro, color: "#e93dc9" },
   tanstack: { icon: SiReactquery, color: "#FF4154" },
+  zustand: { icon: LuBoxes, color: "#fff" },
   tailwind: { icon: SiTailwindcss, color: "#06B6D4" },
   chi: { icon: GoChiIcon, color: "#01933F", multicolor: true },
   gin: { icon: SiGin, color: "#00acd7" },
@@ -62,15 +68,19 @@ const skillsMap: Record<string, SkillConfig> = {
   expo: { icon: SiExpo, color: "#fff" },
   postgresql: { icon: SiPostgresql, color: "#336791" },
   supabase: { icon: SiSupabase, color: "#3ECF8E" },
+  dbeaver: { icon: SiDbeaver, color: "#fff" },
   restApis: { icon: RestApisIcon, color: "#94A3B8" },
   vite: { icon: SiVite, color: "#fff000" },
   bun: { icon: SiBun, color: "#FBF0DF" },
   graphql: { icon: SiGraphql, color: "#E10098" },
+  resend: { icon: SiResend, color: "#fff" },
   postman: { icon: SiPostman, color: "#FF6C37" },
   docker: { icon: SiDocker, color: "#2496ED" },
+  tailscale: { icon: SiTailscale, color: "#fff" },
   aws: { icon: SiAmazonwebservices, color: "#FF9900" },
   terraform: { icon: SiTerraform, color: "#844FBA" },
   git: { icon: SiGit, color: "#F05032" },
+  bash: { icon: SiGnubash, color: "#4EAA25" },
   cloudflare: { icon: SiCloudflare, color: "#F38020" },
   render: { icon: SiRender, color: "#fff" },
   githubActions: { icon: GitHubIcon, color: "#fff" },

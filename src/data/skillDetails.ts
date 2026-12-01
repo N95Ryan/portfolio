@@ -5,6 +5,7 @@ export type SkillItem = {
 const languages: SkillItem[] = [
   { key: "golang" },
   { key: "typescript" },
+  { key: "javascript" },
 ];
 
 const frontend: SkillItem[] = [
@@ -14,6 +15,7 @@ const frontend: SkillItem[] = [
   { key: "expo" },
   { key: "tailwind" },
   { key: "tanstack" },
+  { key: "zustand" },
   { key: "reduxToolkit" },
 ];
 
@@ -22,11 +24,13 @@ const backend: SkillItem[] = [
   { key: "gin" },
   { key: "restApis" },
   { key: "graphql" },
+  { key: "resend" },
 ];
 
 const database: SkillItem[] = [
   { key: "postgresql" },
   { key: "supabase" },
+  { key: "dbeaver" },
 ];
 
 const testing: SkillItem[] = [
@@ -38,6 +42,7 @@ const testing: SkillItem[] = [
 
 const devops: SkillItem[] = [
   { key: "docker" },
+  { key: "tailscale" },
   { key: "cloudflare" },
   { key: "aws" },
   { key: "terraform" },
@@ -48,6 +53,7 @@ const devops: SkillItem[] = [
 
 const tools: SkillItem[] = [
   { key: "git" },
+  { key: "bash" },
   { key: "vite" },
   { key: "bun" },
 ];
