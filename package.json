@@ -13,12 +13,12 @@
     "astro": "astro"
   },
   "dependencies": {
-    "@astrojs/cloudflare": "14.4.6",
-    "@astrojs/react": "7.1.5",
-    "@astrojs/sitemap": "3.7.4",
+    "@astrojs/cloudflare": "14.4.9",
+    "@astrojs/react": "7.1.9",
+    "@astrojs/sitemap": "3.7.6",
     "@astrojs/tailwind": "^6.0.2",
     "@notionhq/client": "^5.31.1",
-    "astro": "7.4.8",
+    "astro": "7.4.13",
     "marked": "^18.2.0",
     "notion-to-md": "^3.1.9",
     "react": "^19.2.4",
