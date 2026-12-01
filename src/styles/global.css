@@ -60,17 +60,29 @@ body {
 }
 
 .blog-prose pre {
-  border: 1px solid rgb(49 46 129 / 0.6);
-  border-radius: 0.5rem;
+  border: 1px solid rgb(255 255 255 / 0.1);
+  border-radius: 0;
 }
 
 .blog-prose :where(a):hover {
-  color: rgb(216 180 254);
+  color: #c084fc;
 }
 
 .blog-prose img {
   width: 100%;
   max-width: 32rem;
   margin-inline: auto;
-  border-radius: 0.5rem;
+  border-radius: 0;
+  border: 1px solid rgb(255 255 255 / 0.1);
+}
+
+.blog-prose :where(:not(pre) > code) {
+  background-color: rgb(255 255 255 / 0.05);
+  padding: 0.125rem 0.375rem;
+  border-radius: 0;
+}
+
+.blog-prose :where(:not(pre) > code)::before,
+.blog-prose :where(:not(pre) > code)::after {
+  content: none;
 }

@@ -24,21 +24,37 @@ const alternates = { en: "/blog", fr: "/fr/blog" };
 
 <MainLayout title={title} alternates={alternates}>
   <BackgroundAnimation />
-  <div class="flex flex-col min-h-screen py-16 px-4">
-    <div id="blog">
-      <h3 class="text-5xl font-semibold text-indigo-500 text-center">
+  <div
+    class="container mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24 flex flex-col gap-12 md:gap-16"
+  >
+    <header
+      id="blog"
+      class="flex flex-col max-md:items-center max-md:text-center md:items-start md:text-left"
+    >
+      <p
+        class="font-mono uppercase tracking-widest text-xs text-[#a855f7] mb-4 max-md:text-center md:text-left"
+      >
+        06 / {t("nav.blog")}
+      </p>
+      <h1
+        class="text-4xl md:text-6xl lg:text-7xl font-extrabold text-white max-md:text-center md:text-left"
+      >
         {t("blog.title")}
-      </h3>
-      <hr class="my-8 border-t border-indigo-700 w-1/2 mx-auto" />
-    </div>
-    <div class="mx-auto w-full max-w-3xl space-y-8">
-      {
-        articles.length === 0 ? (
-          <p class="text-center text-gray-400">{t("blog.empty")}</p>
-        ) : (
-          articles.map((article) => <ArticleCard article={article} />)
-        )
-      }
-    </div>
+      </h1>
+    </header>
+
+    {
+      articles.length === 0 ? (
+        <p class="font-mono text-sm text-gray-500 max-md:text-center md:text-left">
+          {t("blog.empty")}
+        </p>
+      ) : (
+        <section class="flex flex-col" aria-label={t("blog.title")}>
+          {articles.map((article, i) => (
+            <ArticleCard article={article} index={i + 1} />
+          ))}
+        </section>
+      )
+    }
   </div>
 </MainLayout>
