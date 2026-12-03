@@ -6,22 +6,28 @@ const languages: SkillItem[] = [
   { key: "golang" },
   { key: "typescript" },
   { key: "javascript" },
+  { key: "sql" },
 ];
 
 const frontend: SkillItem[] = [
   { key: "react" },
+  { key: "tanstack" },
   { key: "nextjs" },
   { key: "astro" },
-  { key: "expo" },
   { key: "tailwind" },
-  { key: "tanstack" },
   { key: "zustand" },
   { key: "reduxToolkit" },
+];
+
+const mobile: SkillItem[] = [
+  { key: "expo" },
+  { key: "nitroUi" },
 ];
 
 const backend: SkillItem[] = [
   { key: "chi" },
   { key: "gin" },
+  { key: "laravelGo" },
   { key: "restApis" },
   { key: "graphql" },
   { key: "resend" },
@@ -30,32 +36,32 @@ const backend: SkillItem[] = [
 const database: SkillItem[] = [
   { key: "postgresql" },
   { key: "supabase" },
-  { key: "dbeaver" },
 ];
 
 const testing: SkillItem[] = [
   { key: "vitest" },
   { key: "playwright" },
-  { key: "lighthouse" },
-  { key: "postman" },
 ];
 
 const devops: SkillItem[] = [
   { key: "docker" },
-  { key: "tailscale" },
-  { key: "cloudflare" },
-  { key: "aws" },
-  { key: "terraform" },
-  { key: "render" },
   { key: "githubActions" },
   { key: "gitlabCi" },
+  { key: "cloudflare" },
+  { key: "render" },
+  { key: "aws" },
+  { key: "terraform" },
+  { key: "tailscale" },
 ];
 
 const tools: SkillItem[] = [
   { key: "git" },
   { key: "bash" },
-  { key: "vite" },
   { key: "bun" },
+  { key: "vite" },
+  { key: "dbeaver" },
+  { key: "postman" },
+  { key: "lighthouse" },
 ];
 
 const aiTools: SkillItem[] = [
@@ -66,6 +72,7 @@ const aiTools: SkillItem[] = [
 export const skillsDetails = {
   languages,
   frontend,
+  mobile,
   backend,
   database,
   testing,
