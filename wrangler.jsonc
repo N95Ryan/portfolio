@@ -1,5 +1,5 @@
 {
-  "name": "portfolio",
+  "name": "website",
   "compatibility_date": "2026-10-23",
   // Le SDK Resend / ses dépendances peuvent utiliser des API Node (node:*)
   "compatibility_flags": ["nodejs_compat"]

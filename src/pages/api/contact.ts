@@ -32,7 +32,7 @@ export const POST: APIRoute = async ({ request }) => {
     const resendApiKey = cloudflareEnv.RESEND_API_KEY;
     const resendToEmail = cloudflareEnv.RESEND_TO_EMAIL || "n95jsryan@gmail.com";
     const resendFromEmail =
-      cloudflareEnv.RESEND_FROM_EMAIL || "Portfolio Contact <contact@ryan-pina.dev>";
+      cloudflareEnv.RESEND_FROM_EMAIL || "Website Contact <contact@ryan-pina.dev>";
 
     if (!resendApiKey) {
       console.error("RESEND_API_KEY manquante");
@@ -121,7 +121,7 @@ export const POST: APIRoute = async ({ request }) => {
             <!-- Footer Info -->
             <div style="padding: 0 20px 20px; font-size: 12px; color: #5f6368;">
               <p style="margin: 0 0 8px;">
-                <strong style="color: #202124;">Message envoyé depuis le portfolio</strong>
+                <strong style="color: #202124;">Message envoyé depuis le site</strong>
               </p>
               <p style="margin: 0;">
                 Langue: ${lang === "fr" ? "Français" : "English"}
@@ -133,7 +133,7 @@ export const POST: APIRoute = async ({ request }) => {
         </html>
       `,
       text: `
-Nouveau message depuis le portfolio
+Nouveau message depuis le site
 
 Nom: ${name}
 Email: ${email}

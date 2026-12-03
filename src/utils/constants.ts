@@ -1,4 +1,4 @@
-// Navigation items for the portfolio
+// Navigation items for the website
 
 export const SITE_META_DESCRIPTION =
   'Software Engineer specializing in Go and React. I own simple, reliable production systems end-to-end. Based in Quebec.';

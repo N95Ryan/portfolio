@@ -1,4 +1,4 @@
-// Types globaux du portfolio
+// Types globaux du site
 
 export interface Project {
   id: string;
